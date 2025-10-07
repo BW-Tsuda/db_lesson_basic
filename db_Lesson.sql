@@ -115,7 +115,12 @@ Q9
 SELECT AVG(age) AS average_age FROM people WHERE department_id = 2 GROUP BY gender = 2;
 
 Q10 
-SELECT name, department_id, content FROM people INNER JOIN reports ON people.person_id = reports.person_id;
+SELECT p.name, d.name, r.content 
+  FROM people p
+  JOIN departments d
+  ON p.department_id = d.department_id
+  JOIN reports r
+  ON p.person_id = r.person_id;
 
 Q11
 SELECT p.person_id, p.name, r.content FROM people p LEFT OUTER JOIN reports r USING (person_id) WHERE content IS NULL;
